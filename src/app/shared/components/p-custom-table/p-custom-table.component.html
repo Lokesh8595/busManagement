@@ -1,0 +1,84 @@
+<div class="p-custom-table">
+  <div class="p-custom-table__toolbar">
+    <span class="p-input-icon-left">
+      <i class="pi pi-search"></i>
+      <input
+        pInputText
+        type="text"
+        (input)="dt.filterGlobal(($any($event.target).value ?? ''), 'contains')"
+        placeholder="Search..."
+      />
+    </span>
+  </div>
+
+  <p-table
+    #dt
+    [value]="data"
+    [paginator]="true"
+    [rows]="10"
+    [rowsPerPageOptions]="[5, 10, 20]"
+    [globalFilterFields]="globalFilterFields"
+    [tableStyle]="{ 'min-width': '40rem' }"
+    [sortMode]="'multiple'"
+    [filterDelay]="200"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Showing {first} - {last} of {totalRecords}"
+  >
+    <ng-template pTemplate="header">
+      <tr>
+        @for (col of columns; track col.field) {
+          <th pSortableColumn="{{ col.field }}">
+            {{ col.header }}
+            <p-sortIcon [field]="col.field"></p-sortIcon>
+          </th>
+        }
+        <th>Actions</th>
+      </tr>
+      <tr>
+        @for (col of columns; track col.field) {
+          <th>
+            <p-columnFilter
+              [field]="col.field"
+              type="text"
+              matchMode="contains"
+              [showMenu]="false"
+            ></p-columnFilter>
+          </th>
+        }
+        <th></th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-row>
+      <tr>
+        @for (col of columns; track col.field) {
+          <td>{{ row[col.field] }}</td>
+        }
+        <td class="p-custom-table__actions">
+          <button
+            pButton
+            type="button"
+            icon="pi pi-eye"
+            class="p-button-rounded p-button-text"
+            (click)="onView(row)"
+          ></button>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-pencil"
+            class="p-button-rounded p-button-text"
+            (click)="onEdit(row)"
+          ></button>
+          <button
+            pButton
+            type="button"
+            icon="pi pi-trash"
+            class="p-button-rounded p-button-text p-button-danger"
+            (click)="onDelete(row)"
+          ></button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+

@@ -1,0 +1,40 @@
+<div class="app-page" *ngIf="model; else notFound">
+  <h2 class="app-page-title">Edit Staff</h2>
+
+  <div class="app-card p-3">
+    <form class="grid formgrid" [formGroup]="form" (ngSubmit)="save()">
+      <div class="field col-12 md:col-6">
+        <label>Name</label>
+        <input pInputText type="text" formControlName="name" required />
+      </div>
+
+      <div class="field col-12 md:col-6">
+        <label>Role</label>
+        <input pInputText type="text" formControlName="role" required />
+      </div>
+
+      <div class="field col-12 md:col-6">
+        <label>Email</label>
+        <input pInputText type="email" formControlName="email" />
+      </div>
+
+      <div class="field col-12 md:col-6">
+        <label>Mobile</label>
+        <input pInputText type="text" formControlName="mobile" />
+      </div>
+
+      <div class="col-12 mt-3 flex gap-2">
+        <button pButton type="submit" label="Save"></button>
+        <button pButton type="button" class="p-button-text" label="Cancel" (click)="cancel()"></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="app-page">
+    <h2 class="app-page-title">Staff not found</h2>
+    <button pButton type="button" label="Back" (click)="cancel()"></button>
+  </div>
+</ng-template>
+

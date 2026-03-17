@@ -1,0 +1,30 @@
+<div class="app-page">
+  <h2 class="app-page-title">Create Plan</h2>
+
+  <div class="app-card p-3">
+    <form class="grid formgrid" [formGroup]="form" (ngSubmit)="save()">
+      <div class="field col-12 md:col-6">
+        <label>Name</label>
+        <input pInputText type="text" formControlName="name" required />
+      </div>
+      <div class="field col-12">
+        <label>Description</label>
+        <input pInputText type="text" formControlName="description" required />
+      </div>
+      <div class="field col-12 md:col-6">
+        <label>Price</label>
+        <input pInputText type="number" formControlName="price" required />
+      </div>
+      <div class="field col-12 md:col-6 flex align-items-center gap-2">
+        <input type="checkbox" formControlName="active" />
+        <label>Active</label>
+      </div>
+
+      <div class="col-12 mt-3 flex gap-2">
+        <button pButton type="submit" label="Save"></button>
+        <button pButton type="button" class="p-button-text" label="Cancel" (click)="cancel()"></button>
+      </div>
+    </form>
+  </div>
+</div>
+

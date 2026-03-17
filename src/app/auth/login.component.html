@@ -1,0 +1,161 @@
+<div class="login-wrapper">
+  <div class="login-shell">
+    <!-- Left hero / illustration panel -->
+    <div class="login-hero">
+      <div class="login-brand">
+        <div class="login-logo">
+          <span class="login-logo__icon">
+            <i class="pi pi-bus"></i>
+          </span>
+          <div class="login-logo__text">
+            <span class="login-logo__title">Smart Bus</span>
+            <span class="login-logo__subtitle">ERP Suite</span>
+          </div>
+        </div>
+        <span class="login-pill">Admin Portal</span>
+      </div>
+
+      <div class="login-hero__content">
+        <h1 class="login-hero__title">Control your entire bus operations in one place.</h1>
+        <p class="login-hero__subtitle">
+          Track fleets, schedules, staff and collections with a fast, intuitive ERP
+          designed for transport businesses.
+        </p>
+
+        <div class="login-metrics">
+          <div class="login-metric">
+            <span class="login-metric__value">120+</span>
+            <span class="login-metric__label">Daily Trips</span>
+          </div>
+          <div class="login-metric">
+            <span class="login-metric__value">98%</span>
+            <span class="login-metric__label">On‑time Departures</span>
+          </div>
+          <div class="login-metric">
+            <span class="login-metric__value">24/7</span>
+            <span class="login-metric__label">Live Monitoring</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right login card -->
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="login-card__header">
+          <div class="login-card__badge">
+            <i class="pi pi-lock"></i>
+          </div>
+          <div>
+            <h2 class="login-card__title">Sign in to {{ appName }}</h2>
+            <p class="login-card__subtitle">Use your ERP admin or staff credentials.</p>
+          </div>
+        </div>
+
+        <form
+          class="login-form"
+          [formGroup]="loginForm"
+          (ngSubmit)="stage() === 'password' ? submitPassword() : submitOtp()"
+        >
+          @if (stage() === 'password') {
+            <div class="field">
+              <label>Email or Mobile</label>
+              <input
+                pInputText
+                type="text"
+                formControlName="identifier"
+                autocomplete="username"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <div class="field__label-row">
+                <label>Password</label>
+                <button
+                  type="button"
+                  class="link-button"
+                  (click)="forgotPassword()"
+                >
+                  Forgot password?
+                </button>
+              </div>
+              <input
+                pPassword
+                formControlName="password"
+                [feedback]="false"
+                toggleMask="true"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <button
+              pButton
+              type="submit"
+              label="Continue"
+              class="w-full login-primary-btn"
+            ></button>
+            <p class="login-footnote">
+              For extra security, a one‑time OTP will be sent after password verification.
+            </p>
+          } @else {
+            <div class="field">
+              <label>Enter OTP</label>
+              <input
+                pInputText
+                type="text"
+                maxlength="6"
+                formControlName="otp"
+                autocomplete="one-time-code"
+                required
+              />
+            </div>
+
+            <div class="otp-actions">
+              <button
+                pButton
+                type="button"
+                label="Resend OTP"
+                class="p-button-text"
+                (click)="resendOtp()"
+              ></button>
+            </div>
+
+            <button
+              pButton
+              type="submit"
+              label="Verify & Continue"
+              class="w-full login-primary-btn"
+            ></button>
+            <p class="login-footnote">
+              Use the code sent to your registered email or mobile number.
+            </p>
+          }
+
+          @if (error()) {
+            <p class="login-message login-message--error">
+              <i class="pi pi-exclamation-triangle"></i>
+              {{ error() }}
+            </p>
+          }
+
+          @if (info()) {
+            <p class="login-message login-message--info">
+              <i class="pi pi-info-circle"></i>
+              {{ info() }}
+            </p>
+          }
+        </form>
+      </div>
+
+      <p class="login-panel__footer">
+        By logging in, you agree to the
+        <a href="javascript:void(0)">Terms</a>
+        and
+        <a href="javascript:void(0)">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+</div>
+

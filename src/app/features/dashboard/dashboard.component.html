@@ -1,0 +1,52 @@
+<div class="app-page">
+  <div class="grid gap-3">
+    <div class="col-12 md:col-3">
+      <p-card class="app-card stat-card">
+        <span class="stat-card__label">Total Staff</span>
+        <div class="stat-card__value">{{ totalStaff() }}</div>
+      </p-card>
+    </div>
+    <div class="col-12 md:col-3">
+      <p-card class="app-card stat-card stat-card--accent-blue">
+        <span class="stat-card__label">Total Passengers</span>
+        <div class="stat-card__value">{{ totalPassengers() }}</div>
+      </p-card>
+    </div>
+    <div class="col-12 md:col-3">
+      <p-card class="app-card stat-card stat-card--accent-green">
+        <span class="stat-card__label">Total Bookings</span>
+        <div class="stat-card__value">{{ totalBookings() }}</div>
+      </p-card>
+    </div>
+    <div class="col-12 md:col-3">
+      <p-card class="app-card stat-card stat-card--accent-purple">
+        <span class="stat-card__label">Active Plans</span>
+        <div class="stat-card__value">{{ activePlans() }}</div>
+      </p-card>
+    </div>
+  </div>
+
+  <div class="grid gap-3 mt-3">
+    <div class="col-12 md:col-6">
+      <p-card class="app-card">
+        <h3 class="app-page-title">Recent Feedback</h3>
+        <div class="feedback-list">
+          @for (item of latestFeedback(); track item.id) {
+            <div class="feedback-item">
+              <div class="feedback-item__header">
+                <span class="feedback-item__name">{{ item.passengerName }}</span>
+                <span class="feedback-item__rating">
+                  <i class="pi pi-star-fill" *ngFor="let r of [].constructor(item.rating)"></i>
+                </span>
+              </div>
+              <p class="feedback-item__message">{{ item.message }}</p>
+            </div>
+          } @empty {
+            <p class="text-gray-500 text-sm">No feedback yet.</p>
+          }
+        </div>
+      </p-card>
+    </div>
+  </div>
+</div>
+

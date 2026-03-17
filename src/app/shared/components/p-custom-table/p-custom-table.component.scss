@@ -1,0 +1,15 @@
+.p-custom-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.p-custom-table__toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.p-custom-table__actions {
+  white-space: nowrap;
+}
+

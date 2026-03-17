@@ -1,0 +1,42 @@
+<aside class="app-sidebar">
+  @for (item of items; track item.label) {
+    <div
+      class="app-sidebar__item"
+      [class.app-sidebar__item--active]="isActive(item)"
+      (click)="toggle(item)"
+      pRipple
+    >
+      <div class="app-sidebar__item-left">
+        @if (item.icon) {
+          <i [class]="item.icon"></i>
+        }
+        <span class="app-sidebar__label">{{ item.label }}</span>
+      </div>
+      @if (item.children?.length) {
+        <i
+          class="pi app-sidebar__caret"
+          [ngClass]="{
+            'pi-chevron-down': isExpanded(item),
+            'pi-chevron-right': !isExpanded(item)
+          }"
+        ></i>
+      }
+    </div>
+
+    @if (item.children?.length && isExpanded(item)) {
+      <div class="app-sidebar__children">
+        @for (child of item.children; track child.label) {
+          <div
+            class="app-sidebar__child"
+            [class.app-sidebar__child--active]="isActive(child)"
+            (click)="navigateChild(child, $event)"
+            pRipple
+          >
+            {{ child.label }}
+          </div>
+        }
+      </div>
+    }
+  }
+</aside>
+

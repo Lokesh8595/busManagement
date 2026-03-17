@@ -1,0 +1,9 @@
+<app-header></app-header>
+
+<div class="app-shell" [class.app-shell--collapsed]="collapsed()">
+  <app-sidebar></app-sidebar>
+  <app-main-content>
+    <router-outlet />
+  </app-main-content>
+</div>
+

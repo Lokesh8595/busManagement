@@ -1,0 +1,32 @@
+<div class="app-page" *ngIf="model; else notFound">
+  <h2 class="app-page-title">Edit Feedback</h2>
+
+  <div class="app-card p-3">
+    <form class="grid formgrid" [formGroup]="form" (ngSubmit)="save()">
+      <div class="field col-12 md:col-6">
+        <label>Passenger Name</label>
+        <input pInputText type="text" formControlName="passengerName" required />
+      </div>
+      <div class="field col-12">
+        <label>Message</label>
+        <input pInputText type="text" formControlName="message" required />
+      </div>
+      <div class="field col-12 md:col-6">
+        <label>Rating (1-5)</label>
+        <input pInputText type="number" min="1" max="5" formControlName="rating" required />
+      </div>
+      <div class="col-12 mt-3 flex gap-2">
+        <button pButton type="submit" label="Save"></button>
+        <button pButton type="button" class="p-button-text" label="Cancel" (click)="cancel()"></button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="app-page">
+    <h2 class="app-page-title">Feedback not found</h2>
+    <button pButton type="button" label="Back" (click)="cancel()"></button>
+  </div>
+</ng-template>
+

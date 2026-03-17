@@ -1,0 +1,17 @@
+<div class="app-page">
+  <div class="flex justify-content-between align-items-center mb-3">
+    <h2 class="app-page-title">Plans</h2>
+    <button pButton type="button" label="Add Plan" icon="pi pi-plus" (click)="addPlan()"></button>
+  </div>
+
+  <div class="app-card p-3">
+    <p-custom-table
+      [columns]="columns"
+      [data]="tableData"
+      (view)="onView($event)"
+      (edit)="onEdit($event)"
+      (delete)="onDelete($event)"
+    ></p-custom-table>
+  </div>
+</div>
+
